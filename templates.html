@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Templates</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f8fafc;
+        }
+
+        .navbar {
+            background: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #334155;
+            margin: 0 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+        }
+
+        .nav-links a.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .page-header {
+            text-align: center;
+            padding: 3rem;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            color: #1e293b;
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            padding: 2rem;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.5rem;
+            border: 1px solid #2563eb;
+            background: transparent;
+            color: #2563eb;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        .templates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .template-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .template-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .template-image {
+            position: relative;
+            overflow: hidden;
+            height: 250px;
+        }
+
+        .template-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .template-card:hover .template-image img {
+            transform: scale(1.1);
+        }
+
+        .template-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .template-card:hover .template-overlay {
+            opacity: 1;
+        }
+
+        .preview-btn {
+            background: white;
+            color: #333;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .template-info {
+            padding: 1.5rem;
+        }
+
+        .template-tags {
+            margin-top: 1rem;
+        }
+
+        .template-tag {
+            background: #e2e8f0;
+            color: #475569;
+            padding: 0.2rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-right: 0.5rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Portfolio Developer</div>
+        <div class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="topic.html">Topic</a>
+            <a href="plans.html">Plans</a>
+            <a href="templates.html" class="active">Templates</a>
+            <a href="preview.html">Preview</a>
+            <a href="sources.html">Sources</a>
+            <a href="contact.html">Contact</a>
+            <a href="about.html">About</a>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <h1>Professional Templates</h1>
+        <p>Choose from our curated collection</p>
+    </header>
+
+    <div class="filters">
+        <button class="filter-btn active">All</button>
+        <button class="filter-btn">Full Stack</button>
+        <button class="filter-btn">Frontend</button>
+        <button class="filter-btn">Data Science</button>
+        <button class="filter-btn">DevOps</button>
+    </div>
+
+    <main class="templates-grid">
+        <div class="template-card">
+            <div class="template-image">
+                <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=400" alt="Modern Dev">
+                <div class="template-overlay">
+                    <a href="#" class="preview-btn">Preview</a>
+                </div>
+            </div>
+            <div class="template-info">
+                <h3>Modern Developer</h3>
+                <p>Clean, professional template for full-stack developers</p>
+                <div class="template-tags">
+                    <span class="template-tag">React</span>
+                    <span class="template-tag">Node.js</span>
+                    <span class="template-tag">TypeScript</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="template-card">
+            <div class="template-image">
+                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400" alt="Creative Studio">
+                <div class="template-overlay">
+                    <a href="#" class="preview-btn">Preview</a>
+                </div>
+            </div>
+            <div class="template-info">
+                <h3>Creative Studio</h3>
+                <p>For designers who code and creative developers</p>
+                <div class="template-tags">
+                    <span class="template-tag">Vue.js</span>
+                    <span class="template-tag">GSAP</span>
+                    <span class="template-tag">Three.js</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="template-card">
+            <div class="template-image">
+                <img src="https://images.unsplash.com/photo-1550439062-609e1531270e?w=400" alt="Data Analyst">
+                <div class="template-overlay">
+                    <a href="#" class="preview-btn">Preview</a>
+                </div>
+            </div>
+            <div class="template-info">
+                <h3>Data Analyst</h3>
+                <p>Showcase your data projects and visualizations</p>
+                <div class="template-tags">
+                    <span class="template-tag">Python</span>
+                    <span class="template-tag">TensorFlow</span>
+                    <span class="template-tag">Pandas</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="template-card">
+            <div class="template-image">
+                <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=400" alt="Cloud Architect">
+                <div class="template-overlay">
+                    <a href="#" class="preview-btn">Preview</a>
+                </div>
+            </div>
+            <div class="template-info">
+                <h3>Cloud Architect</h3>
+                <p>For DevOps and cloud infrastructure engineers</p>
+                <div class="template-tags">
+                    <span class="template-tag">AWS</span>
+                    <span class="template-tag">Docker</span>
+                    <span class="template-tag">K8s</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2025 Portfolio Developer. All rights reserved.</p>
+    </footer>
+</body>
+</html>
